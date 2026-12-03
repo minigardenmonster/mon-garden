@@ -197,7 +197,7 @@ const MODES={
     poop:[0,[1200,1800],[3600,5400],[7200,10800],[7200,10800]],sickK:.0007,die:259200,life:1728000,battleFirst:600,battleGap:[28800,43200],giftFirst:480,giftGap:[3600,3600],giftStay:3600,apple:14400,offCap:604800,step:60}
 };
 const BUILD_DEV=false;
-const BUILD_WEB=true, BUILD_VER='20261203111922';
+const BUILD_WEB=true, BUILD_VER='20261203112620';
 let DEV=BUILD_DEV&&(()=>{try{if(location.hash==='#dev') return true;}catch(e){} try{return localStorage.getItem('mg-dev')==='1';}catch(e){return false;}})();
 let MODE='real'; if(DEV){try{MODE=localStorage.getItem('mg-mode')||'real';}catch(e){}}
 if(!MODES[MODE]) MODE='real';
@@ -1651,7 +1651,7 @@ function dressP(){
   let h=`<div class="box row" style="gap:10px;align-items:center"><img src="${dressURL(m,e.shirt,e.head)}" style="width:${Math.min(96,SPR[sp(m).spr||m.sp].w*3)}px;image-rendering:pixelated" alt="">
     <div style="flex:1;display:flex;flex-direction:column;gap:2px"><b>${escH(m.name)}</b><span class="sm">เสื้อ: ${e.shirt&&WEAR[e.shirt]?WEAR[e.shirt].n:'-'}</span><span class="sm">หัว: ${e.head&&WEAR[e.head]?WEAR[e.head].n:'-'}</span>
     ${fxs.length?`<span class="sm" style="color:#2f7a33"><b>${fxs.join(' · ')}</b></span>`:''}${(e.shirt||e.head)?`<button class="b" data-dress="off" style="height:28px;font-size:11px;align-self:flex-start">ถอดทั้งหมด</button>`:''}</div></div>
-   <div class="grid2"><button class="b ${dressTab==='shirt'?'y':''}" data-dtab="shirt">เสื้อ</button><button class="b ${dressTab==='head'?'y':''}" data-dtab="head">หัว</button></div><div class="grid2">`;
+   <div class="grid2"><button class="b ${dressTab==='shirt'?'y':''}" data-wtab="shirt">เสื้อ</button><button class="b ${dressTab==='head'?'y':''}" data-wtab="head">หัว</button></div><div class="grid2">`;
   const ids=Object.keys(WEAR).filter(id=>WEAR[id].slot===dressTab&&((S.wear||{})[id]||0)>0);
   if(!ids.length) h+=`<div class="box sm" style="grid-column:1/-1">ยังไม่มี${dressTab==='shirt'?'เสื้อ':'ของใส่หัว'} · ซื้อได้ที่ร้านค้า</div>`;
   for(const id of ids){ const w=WEAR[id], on=(w.slot==='shirt'?e.shirt:e.head)===id, free=wearFree(id,m), owner=!on&&free<=0?wearOwner(id,m):'';
@@ -1899,7 +1899,7 @@ document.getElementById('bot').addEventListener('click',e=>{
   if(d.p){ if(d.clearaway) awayLog=[]; if(d.p==='friends') FR.msg=''; setPanel(d.p); return;}
   if(d.fr){ frClick(d.fr); return; }
   if(d.dress){ dressClick(d.dress); return; }
-  if(d.dtab){ dressTab=d.dtab; render(); return; }
+  if(d.wtab){ dressTab=d.wtab; render(); return; }
   if(d.giftc){ giftClaim(d.giftc); return; }
   if(d.fo){ const id=+d.fo; if(fbtSel.includes(id)) fbtSel=fbtSel.filter(x=>x!==id); else if(fbtSel.length<3) fbtSel.push(id); render(); return; }
   if(d.fv){ const f=(S.friends||[]).find(x=>x.uid===d.fv); if(f) visitStart(f); return; }
